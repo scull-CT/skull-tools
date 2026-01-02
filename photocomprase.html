@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <title>ImageCompress Pro - Free Online Image Compressor</title>
+  <meta name="description" content="Compress images online without losing quality. Free, fast and secure image compressor for JPG, PNG, WebP, GIF.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="image compressor, compress images, reduce image size, online image optimizer, free image compressor">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+  
+  <link rel="stylesheet" href="compress.css">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+    <div class="particles"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-icons"></i>
+        <h1>Imahe<span>Compress Free</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-history"></i> History</a>
+        <a href="#"><i class="fas fa-star"></i> Favorites</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <div class="toggle-circle"></div>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-bolt"></i>
+          <span>100% FREE • NO WATERMARKS</span>
+        </div>
+        <h1 class="hero-title">
+          Compress Images <span class="gradient-text">Without Losing Quality</span>
+        </h1>
+        <p class="hero-subtitle">
+          Reduce image file size by up to 90% while preserving visual quality. 
+          All processing happens securely in your browser.
+        </p>
+        
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div class="stat-content">
+              <h3>100% Secure</h3>
+              <p>No uploads to server</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div class="stat-content">
+              <h3>Instant Processing</h3>
+              <p>Compress in seconds</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-infinity"></i>
+            </div>
+            <div class="stat-content">
+              <h3>Unlimited</h3>
+              <p>No limits, no registration</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="visual-animation">
+          <div class="image-placeholder">
+            <i class="fas fa-file-image"></i>
+            <span class="file-size">2.5 MB</span>
+          </div>
+          <div class="arrow-animation">
+            <i class="fas fa-arrow-right"></i>
+          </div>
+          <div class="image-placeholder compressed">
+            <i class="fas fa-file-image"></i>
+            <span class="file-size">250 KB</span>
+            <div class="compression-badge">90% Smaller</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Upload & Compression Section -->
+    <section class="compression-section">
+      <div class="section-header">
+        <h2><i class="fas fa-cloud-upload-alt"></i> Upload & Compress</h2>
+        <p>Upload your images and compress them instantly</p>
+      </div>
+
+      <div class="compression-grid">
+        <!-- Left Column: Upload & Preview -->
+        <div class="compression-column left-column">
+          <div class="card">
+            <div class="card-header">
+              <h3><i class="fas fa-upload"></i> Upload Image</h3>
+              <p class="card-subtitle">Supports JPG, PNG, WebP, GIF, BMP</p>
+            </div>
+            
+            <div class="upload-container">
+              <div class="upload-area" id="dropZone">
+                <div class="upload-icon">
+                  <i class="fas fa-file-upload"></i>
+                </div>
+                <h4>Drag & Drop Your Images</h4>
+                <p>or click to browse files</p>
+                <span class="file-limits">Max 20 MB per file</span>
+                <input type="file" id="imageInput" accept="image/*" multiple>
+                
+                <div class="upload-features">
+                  <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Batch upload</span>
+                  </div>
+                  <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>All formats</span>
+                  </div>
+                  <div class="feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>No size limits</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="uploaded-files" id="uploadedFiles">
+                <!-- Files will be dynamically added here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="card preview-card">
+            <div class="card-header">
+              <h3><i class="fas fa-image"></i> Preview</h3>
+              <button class="btn-clear" id="clearAllBtn">
+                <i class="fas fa-trash"></i> Clear All
+              </button>
+            </div>
+            
+            <div class="preview-container" id="previewContainer">
+              <div class="empty-preview" id="emptyPreview">
+                <i class="fas fa-images"></i>
+                <h4>No Image Selected</h4>
+                <p>Upload an image to preview and compress</p>
+              </div>
+              
+              <div class="image-preview-wrapper">
+                <div class="image-container">
+                  <img class="preview-image" id="previewImage" alt="Preview">
+                  <div class="image-overlay">
+                    <button class="btn-zoom" id="zoomInBtn">
+                      <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="btn-zoom" id="zoomOutBtn">
+                      <i class="fas fa-search-minus"></i>
+                    </button>
+                  </div>
+                </div>
+                
+                <div class="image-info" id="imageInfo">
+                  <!-- Image info will be populated here -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Settings & Download -->
+        <div class="compression-column right-column">
+          <div class="card settings-card">
+            <div class="card-header">
+              <h3><i class="fas fa-sliders-h"></i> Compression Settings</h3>
+              <div class="auto-optimize">
+                <input type="checkbox" id="autoOptimize" checked>
+                <label for="autoOptimize">
+                  <span class="toggle-switch"></span>
+                  Auto Optimize
+                </label>
+              </div>
+            </div>
+            
+            <div class="settings-content">
+              <!-- Quality Control -->
+              <div class="setting-group">
+                <div class="setting-header">
+                  <h4>Compression Quality</h4>
+                  <span class="value-display" id="qualityValue">70%</span>
+                </div>
+                
+                <div class="quality-slider">
+                  <input type="range" 
+                         class="range-slider" 
+                         id="qualityRange" 
+                         min="10" 
+                         max="100" 
+                         value="70"
+                         step="1">
+                  <div class="slider-ticks">
+                    <span>Small Size</span>
+                    <span>Balanced</span>
+                    <span>High Quality</span>
+                  </div>
+                </div>
+                
+                <div class="quality-presets">
+                  <button class="preset-btn" data-quality="90">
+                    <span class="preset-label">Maximum</span>
+                    <span class="preset-desc">90% Quality</span>
+                  </button>
+                  <button class="preset-btn active" data-quality="70">
+                    <span class="preset-label">Recommended</span>
+                    <span class="preset-desc">70% Quality</span>
+                  </button>
+                  <button class="preset-btn" data-quality="50">
+                    <span class="preset-label">Optimized</span>
+                    <span class="preset-desc">50% Quality</span>
+                  </button>
+                  <button class="preset-btn" data-quality="30">
+                    <span class="preset-label">Smallest</span>
+                    <span class="preset-desc">30% Quality</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Resize Options -->
+              <div class="setting-group">
+                <div class="setting-header">
+                  <h4>Resize Image</h4>
+                  <input type="checkbox" id="enableResize">
+                  <label for="enableResize" class="toggle-switch-small"></label>
+                </div>
+                
+                <div class="resize-options" id="resizeOptions">
+                  <div class="dimension-inputs">
+                    <div class="dimension-input">
+                      <label for="widthInput">Width</label>
+                      <input type="number" id="widthInput" min="50" max="5000" placeholder="Auto">
+                      <span class="dimension-unit">px</span>
+                    </div>
+                    <div class="dimension-input">
+                      <label for="heightInput">Height</label>
+                      <input type="number" id="heightInput" min="50" max="5000" placeholder="Auto">
+                      <span class="dimension-unit">px</span>
+                    </div>
+                  </div>
+                  
+                  <div class="aspect-ratio">
+                    <button class="ratio-btn active" data-ratio="original">
+                      <i class="fas fa-link"></i> Original
+                    </button>
+                    <button class="ratio-btn" data-ratio="16:9">
+                      16:9
+                    </button>
+                    <button class="ratio-btn" data-ratio="4:3">
+                      4:3
+                    </button>
+                    <button class="ratio-btn" data-ratio="1:1">
+                      1:1
+                    </button>
+                  </div>
+                  
+                  <div class="resize-presets">
+                    <span>Quick Sizes:</span>
+                    <button class="size-preset" data-size="1920">HD (1920)</button>
+                    <button class="size-preset" data-size="1280">Medium (1280)</button>
+                    <button class="size-preset" data-size="800">Small (800)</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Format Options -->
+              <div class="setting-group">
+                <div class="setting-header">
+                  <h4>Output Format</h4>
+                </div>
+                
+                <div class="format-options">
+                  <div class="format-option active" data-format="original">
+                    <i class="fas fa-sync"></i>
+                    <span>Keep Original</span>
+                  </div>
+                  <div class="format-option" data-format="jpeg">
+                    <i class="fas fa-file-image"></i>
+                    <span>JPG</span>
+                    <small>Best for photos</small>
+                  </div>
+                  <div class="format-option" data-format="png">
+                    <i class="fas fa-file-image"></i>
+                    <span>PNG</span>
+                    <small>Transparency</small>
+                  </div>
+                  <div class="format-option" data-format="webp">
+                    <i class="fas fa-file-image"></i>
+                    <span>WebP</span>
+                    <small>Modern format</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Advanced Options -->
+              <div class="setting-group advanced-options">
+                <div class="setting-header">
+                  <h4>Advanced Settings</h4>
+                  <button class="btn-toggle-advanced" id="toggleAdvanced">
+                    <i class="fas fa-chevron-down"></i>
+                  </button>
+                </div>
+                
+                <div class="advanced-content" id="advancedContent">
+                  <div class="advanced-item">
+                    <label for="noiseReduction">
+                      <i class="fas fa-wave-square"></i>
+                      <span>Noise Reduction</span>
+                    </label>
+                    <input type="range" id="noiseReduction" min="0" max="100" value="0">
+                  </div>
+                  
+                  <div class="advanced-item">
+                    <label for="sharpness">
+                      <i class="fas fa-crosshairs"></i>
+                      <span>Sharpness</span>
+                    </label>
+                    <input type="range" id="sharpness" min="0" max="100" value="50">
+                  </div>
+                  
+                  <div class="advanced-item">
+                    <label for="backgroundColor">
+                      <i class="fas fa-fill-drip"></i>
+                      <span>Background Color</span>
+                    </label>
+                    <input type="color" id="backgroundColor" value="#ffffff">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Statistics Card -->
+          <div class="card stats-card" id="statsCard">
+            <div class="card-header">
+              <h3><i class="fas fa-chart-bar"></i> Compression Statistics</h3>
+            </div>
+            
+            <div class="stats-content">
+              <div class="stats-grid" id="stats">
+                <div class="stat-item">
+                  <div class="stat-icon">
+                    <i class="fas fa-weight-hanging"></i>
+                  </div>
+                  <div class="stat-data">
+                    <div class="stat-value" id="originalSize">0 KB</div>
+                    <div class="stat-label">Original Size</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">
+                    <i class="fas fa-compress-alt"></i>
+                  </div>
+                  <div class="stat-data">
+                    <div class="stat-value" id="compressedSize">0 KB</div>
+                    <div class="stat-label">Compressed Size</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">
+                    <i class="fas fa-percentage"></i>
+                  </div>
+                  <div class="stat-data">
+                    <div class="stat-value" id="savings">0%</div>
+                    <div class="stat-label">Space Saved</div>
+                  </div>
+                </div>
+                <div class="stat-item">
+                  <div class="stat-icon">
+                    <i class="fas fa-expand-alt"></i>
+                  </div>
+                  <div class="stat-data">
+                    <div class="stat-value" id="dimensions">0×0</div>
+                    <div class="stat-label">Dimensions</div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="compression-graph">
+                <div class="graph-bar">
+                  <div class="graph-label">Original</div>
+                  <div class="graph-track">
+                    <div class="graph-fill original" id="originalGraph"></div>
+                  </div>
+                  <div class="graph-value" id="originalValue">0KB</div>
+                </div>
+                <div class="graph-bar">
+                  <div class="graph-label">Compressed</div>
+                  <div class="graph-track">
+                    <div class="graph-fill compressed" id="compressedGraph"></div>
+                  </div>
+                  <div class="graph-value" id="compressedValue">0KB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button class="btn-primary" id="compressBtn">
+              <i class="fas fa-magic"></i> Compress Images
+              <span class="btn-badge" id="fileCount">0</span>
+            </button>
+            
+            <div class="download-options" id="downloadOptions">
+              <button class="btn-success" id="downloadBtn" disabled>
+                <i class="fas fa-download"></i> Download All
+                <span class="download-size" id="downloadSize">0 KB</span>
+              </button>
+              
+              <div class="download-formats">
+                <select id="downloadFormat">
+                  <option value="zip">ZIP Archive</option>
+                  <option value="individual">Individual Files</option>
+                  <option value="pdf">PDF Document</option>
+                </select>
+                
+                <button class="btn-share" id="shareBtn">
+                  <i class="fas fa-share-alt"></i> Share
+                </button>
+              </div>
+            </div>
+            
+            <div class="batch-actions">
+              <button class="btn-secondary" id="batchCompressBtn">
+                <i class="fas fa-layer-group"></i> Compress All
+              </button>
+              <button class="btn-secondary" id="compareBtn">
+                <i class="fas fa-exchange-alt"></i> Compare
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="section-header">
+        <h2>Why Choose ImageCompress Pro?</h2>
+        <p>Powerful features for all your image compression needs</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Lightning Fast</h3>
+          <p>Compress images in seconds with our optimized algorithms</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>100% Secure</h3>
+          <p>All processing happens locally in your browser</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Smart Compression</h3>
+          <p>AI-powered optimization for best quality/size ratio</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-expand-arrows-alt"></i>
+          </div>
+          <h3>Batch Processing</h3>
+          <p>Compress multiple images simultaneously</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Optimized</h3>
+          <p>Perfectly works on all devices and screen sizes</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <h3>Unlimited Free</h3>
+          <p>No limits, no watermarks, no registration required</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="section-header">
+        <h2>How It Works</h2>
+        <p>Compress images in 3 simple steps</p>
+      </div>
+      
+      <div class="steps-container">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Upload Image</h3>
+            <p>Drag & drop or select your image files (JPG, PNG, WebP, GIF, BMP)</p>
+          </div>
+        </div>
+        
+        <div class="step-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Adjust Settings</h3>
+            <p>Choose compression quality, format, and resize options</p>
+          </div>
+        </div>
+        
+        <div class="step-arrow">
+          <i class="fas fa-arrow-right"></i>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Download</h3>
+            <p>Get your compressed images instantly. Save up to 90% file size</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <i class="fas fa-compress-alt"></i>
+            <div>
+              <h3>ImageCompress</h3>
+              <p>Free Online Image Compressor</p>
+            </div>
+          </div>
+          <p class="footer-description">
+            Compress images instantly without compromising quality. 
+            100% free, secure, and no registration required.
+          </p>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Supported Formats</h4>
+          <div class="format-badges">
+            <span class="format-badge">JPG</span>
+            <span class="format-badge">PNG</span>
+            <span class="format-badge">WebP</span>
+            <span class="format-badge">GIF</span>
+            <span class="format-badge">BMP</span>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-linkedin"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2023 ImageCompress Pro. All rights reserved.</p>
+        <p>Made with <i class="fas fa-heart"></i> for the web community</p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <h3>Processing Images</h3>
+      <p>Compressing your images...</p>
+      <div class="loading-progress">
+        <div class="progress-bar" id="progressBar"></div>
+        <span class="progress-text" id="progressText">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="compress.js"></script>
+</body>
+</html>

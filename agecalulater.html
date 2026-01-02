@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Age Calculator – Calculate Exact Age Online</title>
+  <meta name="description" content="Calculate your exact age in years, months, days, hours, minutes and seconds. Free online age calculator.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="age-style.css">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-calculator"></i>
+        <h1>Age<span>Calc</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-history"></i> History</a>
+        <a href="#"><i class="fas fa-star"></i> Favorites</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <div class="toggle-circle"></div>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header-section">
+      <div class="header-content">
+        <h1 class="main-title">Age <span class="highlight">Calculator</span></h1>
+        <p class="subtitle">Calculate your exact age in years, months, days, and even seconds. Discover interesting facts about your life!</p>
+        <div class="header-stats">
+          <div class="stat">
+            <i class="fas fa-bolt"></i>
+            <span>Real-time Updates</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-chart-line"></i>
+            <span>Detailed Analysis</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-history"></i>
+            <span>Birthday Countdown</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-illustration">
+        <div class="calendar-animation">
+          <div class="calendar">
+            <div class="calendar-header">
+              <span class="month">JULY</span>
+              <span class="year">2023</span>
+            </div>
+            <div class="calendar-days">
+              <span class="day active">17</span>
+              <span class="day">18</span>
+              <span class="day">19</span>
+            </div>
+            <div class="calendar-label">Your Birthday</div>
+          </div>
+          <div class="arrow">
+            <i class="fas fa-long-arrow-alt-right"></i>
+          </div>
+          <div class="age-display">
+            <div class="age-number">25</div>
+            <div class="age-label">Years</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Left Panel: Input Section -->
+      <div class="panel left-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-calendar-alt"></i> Enter Your Details</h2>
+          <p>Provide your birth date and optional comparison date</p>
+        </div>
+
+        <!-- Date Inputs -->
+        <div class="input-section">
+          <div class="input-group">
+            <div class="input-header">
+              <label for="birthDate"><i class="fas fa-birthday-cake"></i> Birth Date</label>
+              <button class="btn-today" id="setTodayBtn">
+                <i class="fas fa-calendar-day"></i> Set Today
+              </button>
+            </div>
+            <input type="date" id="birthDate" max="2023-12-31">
+            <div class="date-presets">
+              <button class="preset-btn" data-preset="yesterday">
+                <i class="fas fa-chevron-left"></i> Yesterday
+              </button>
+              <button class="preset-btn" data-preset="today" id="todayBtn">
+                <i class="fas fa-calendar-day"></i> Today
+              </button>
+              <button class="preset-btn" data-preset="tomorrow">
+                Tomorrow <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="compareDate"><i class="fas fa-calendar-check"></i> Compare Date (Optional)</label>
+              <div class="toggle-switch">
+                <input type="checkbox" id="compareToggle" checked>
+                <label for="compareToggle" class="toggle-label">
+                  <span class="toggle-text">Use Current Date</span>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+            <input type="date" id="compareDate" disabled>
+            <div class="date-presets">
+              <button class="preset-btn" data-preset="newyear">
+                <i class="fas fa-glass-cheers"></i> New Year
+              </button>
+              <button class="preset-btn" data-preset="midyear">
+                <i class="fas fa-sun"></i> Mid Year
+              </button>
+              <button class="preset-btn" data-preset="yearend">
+                <i class="fas fa-calendar-star"></i> Year End
+              </button>
+            </div>
+          </div>
+
+          <!-- Time Inputs (Optional) -->
+          <div class="time-section">
+            <div class="section-header">
+              <h3><i class="fas fa-clock"></i> Time Details (Optional)</h3>
+              <button class="btn-toggle" id="toggleTimeBtn">
+                <i class="fas fa-plus"></i> Add Time
+              </button>
+            </div>
+            
+            <div class="time-inputs" id="timeInputs" style="display: none;">
+              <div class="time-grid">
+                <div class="time-group">
+                  <label for="birthTime"><i class="fas fa-clock"></i> Birth Time</label>
+                  <input type="time" id="birthTime" value="12:00">
+                </div>
+                <div class="time-group">
+                  <label for="compareTime"><i class="fas fa-clock"></i> Compare Time</label>
+                  <input type="time" id="compareTime" value="12:00">
+                </div>
+              </div>
+              <p class="help-text">Adding time gives more precise age calculation</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculate Button -->
+        <button class="btn-calculate" id="calculateBtn">
+          <i class="fas fa-calculator"></i> Calculate Age
+          <span class="btn-badge">Free</span>
+        </button>
+
+        <!-- Quick Facts -->
+        <div class="facts-section">
+          <h3><i class="fas fa-lightbulb"></i> Did You Know?</h3>
+          <div class="facts-carousel">
+            <div class="fact active">
+              <p>The average person lives about 79 years or 28,835 days.</p>
+            </div>
+            <div class="fact">
+              <p>You've already lived through <span id="livedYears">0</span> leap years.</p>
+            </div>
+            <div class="fact">
+              <p>Your next "golden birthday" is when your age matches your birth date.</p>
+            </div>
+          </div>
+          <div class="carousel-controls">
+            <button class="carousel-btn" id="prevFact"><i class="fas fa-chevron-left"></i></button>
+            <div class="carousel-dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <button class="carousel-btn" id="nextFact"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Results Section -->
+      <div class="panel right-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-chart-bar"></i> Age Results</h2>
+          <p>Your detailed age breakdown and statistics</p>
+        </div>
+
+        <!-- Age Display -->
+        <div class="age-display-section">
+          <div class="age-primary">
+            <div class="age-main">
+              <span class="age-number" id="ageYears">0</span>
+              <div class="age-units">
+                <span class="age-unit active">Years</span>
+                <span class="age-unit">Months</span>
+                <span class="age-unit">Days</span>
+              </div>
+            </div>
+            <div class="age-detail">
+              <div class="detail-item">
+                <span class="detail-value" id="ageMonths">0</span>
+                <span class="detail-label">Months</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-value" id="ageDays">0</span>
+                <span class="detail-label">Days</span>
+              </div>
+              <div class="detail-item">
+                <span class="detail-value" id="ageWeeks">0</span>
+                <span class="detail-label">Weeks</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Breakdown -->
+          <div class="breakdown-section">
+            <h3><i class="fas fa-list-alt"></i> Detailed Breakdown</h3>
+            <div class="breakdown-grid">
+              <div class="breakdown-item">
+                <div class="breakdown-icon">
+                  <i class="fas fa-calendar-day"></i>
+                </div>
+                <div class="breakdown-content">
+                  <span class="breakdown-value" id="totalDays">0</span>
+                  <span class="breakdown-label">Total Days</span>
+                </div>
+              </div>
+              <div class="breakdown-item">
+                <div class="breakdown-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="breakdown-content">
+                  <span class="breakdown-value" id="totalHours">0</span>
+                  <span class="breakdown-label">Total Hours</span>
+                </div>
+              </div>
+              <div class="breakdown-item">
+                <div class="breakdown-icon">
+                  <i class="fas fa-hourglass-half"></i>
+                </div>
+                <div class="breakdown-content">
+                  <span class="breakdown-value" id="totalMinutes">0</span>
+                  <span class="breakdown-label">Total Minutes</span>
+                </div>
+              </div>
+              <div class="breakdown-item">
+                <div class="breakdown-icon">
+                  <i class="fas fa-stopwatch"></i>
+                </div>
+                <div class="breakdown-content">
+                  <span class="breakdown-value" id="totalSeconds">0</span>
+                  <span class="breakdown-label">Total Seconds</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Birthday Countdown -->
+          <div class="countdown-section">
+            <h3><i class="fas fa-birthday-cake"></i> Next Birthday Countdown</h3>
+            <div class="countdown-timer" id="countdownTimer">
+              <div class="countdown-item">
+                <span class="countdown-value" id="cdDays">0</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cdHours">0</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cdMinutes">0</span>
+                <span class="countdown-label">Minutes</span>
+              </div>
+              <div class="countdown-item">
+                <span class="countdown-value" id="cdSeconds">0</span>
+                <span class="countdown-label">Seconds</span>
+              </div>
+            </div>
+            <div class="countdown-info">
+              <p>Your next birthday is on <span id="nextBirthdayDate">--</span></p>
+              <p>You'll be turning <span id="nextAge">0</span> years old</p>
+            </div>
+          </div>
+
+          <!-- Age Milestones -->
+          <div class="milestones-section">
+            <h3><i class="fas fa-trophy"></i> Age Milestones</h3>
+            <div class="milestones-list">
+              <div class="milestone">
+                <div class="milestone-icon">
+                  <i class="fas fa-baby"></i>
+                </div>
+                <div class="milestone-content">
+                  <span class="milestone-title">First Birthday</span>
+                  <span class="milestone-date" id="firstBirthday">--</span>
+                </div>
+                <div class="milestone-status passed">
+                  <i class="fas fa-check"></i> Passed
+                </div>
+              </div>
+              <div class="milestone">
+                <div class="milestone-icon">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="milestone-content">
+                  <span class="milestone-title">18th Birthday</span>
+                  <span class="milestone-date" id="eighteenthBirthday">--</span>
+                </div>
+                <div class="milestone-status upcoming">
+                  <i class="fas fa-clock"></i> Upcoming
+                </div>
+              </div>
+              <div class="milestone">
+                <div class="milestone-icon">
+                  <i class="fas fa-champagne-glasses"></i>
+                </div>
+                <div class="milestone-content">
+                  <span class="milestone-title">21st Birthday</span>
+                  <span class="milestone-date" id="twentyFirstBirthday">--</span>
+                </div>
+                <div class="milestone-status future">
+                  <i class="fas fa-calendar"></i> Future
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Share & Save -->
+          <div class="actions-section">
+            <h3><i class="fas fa-share-alt"></i> Share & Save</h3>
+            <div class="action-buttons">
+              <button class="action-btn" id="shareBtn">
+                <i class="fas fa-share"></i> Share Results
+              </button>
+              <button class="action-btn" id="saveBtn">
+                <i class="fas fa-save"></i> Save Calculation
+              </button>
+              <button class="action-btn" id="copyBtn">
+                <i class="fas fa-copy"></i> Copy Results
+              </button>
+              <button class="action-btn" id="printBtn">
+                <i class="fas fa-print"></i> Print
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timeline Visualization -->
+    <section class="timeline-section">
+      <div class="section-header">
+        <h2><i class="fas fa-timeline"></i> Life Timeline</h2>
+        <p>Visual representation of your life journey</p>
+      </div>
+      <div class="timeline-container">
+        <div class="timeline">
+          <div class="timeline-progress" id="timelineProgress"></div>
+          <div class="timeline-marks">
+            <div class="timeline-mark" style="left: 0%;">
+              <span class="mark-label">Birth</span>
+            </div>
+            <div class="timeline-mark" style="left: 25%;">
+              <span class="mark-label">25%</span>
+            </div>
+            <div class="timeline-mark" style="left: 50%;">
+              <span class="mark-label">Midlife</span>
+            </div>
+            <div class="timeline-mark" style="left: 75%;">
+              <span class="mark-label">75%</span>
+            </div>
+            <div class="timeline-mark" style="left: 100%;">
+              <span class="mark-label">100 Years</span>
+            </div>
+          </div>
+          <div class="timeline-current" id="currentAgePosition">
+            <div class="current-marker"></div>
+            <div class="current-label">You are here</div>
+          </div>
+        </div>
+        <div class="timeline-stats">
+          <div class="timeline-stat">
+            <span class="stat-value" id="lifePercentage">0%</span>
+            <span class="stat-label">of average lifespan</span>
+          </div>
+          <div class="timeline-stat">
+            <span class="stat-value" id="yearsLeft">0</span>
+            <span class="stat-label">years estimated left</span>
+          </div>
+          <div class="timeline-stat">
+            <span class="stat-value" id="daysLived">0</span>
+            <span class="stat-label">days already lived</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2>Why Use Our Age Calculator?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-calculator"></i>
+          </div>
+          <h3>Precise Calculation</h3>
+          <p>Calculate age down to the second with leap year consideration</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-pie"></i>
+          </div>
+          <h3>Visual Timeline</h3>
+          <p>See your life progress with interactive timeline visualization</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-birthday-cake"></i>
+          </div>
+          <h3>Birthday Countdown</h3>
+          <p>Live countdown to your next birthday celebration</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>100% Private</h3>
+          <p>All calculations happen in your browser, no data stored</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fas fa-calculator"></i>
+        <h3>Age<span>Calc</span></h3>
+      </div>
+      <p>Free Age Calculator • 2023 • Made with <i class="fas fa-heart"></i></p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">API</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="age-script.js"></script>
+</body>
+</html>

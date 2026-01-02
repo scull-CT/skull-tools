@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us - SKULL X CORPORATION</title>
+  <meta name="description" content="Learn about SKULL X CORPORATION - Creating amazing free tools for everyone.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="about.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-skull"></i>
+        </div>
+        <div class="logo-text">
+          <h1>SKULL <span>X</span></h1>
+          <p class="logo-tagline">CORPORATION</p>
+        </div>
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="alltole.html"><i class="fas fa-tools"></i> <span>Tools</span></a>
+        <a href="about.html" class="active"><i class="fas fa-info-circle"></i> <span>About</span></a>
+        <a href="#contact"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <span class="toggle-circle"></span>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+      
+       
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="all-tools.html" class="active"><i class="fas fa-th-large"></i> All Tools</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      <button class="theme-toggle mobile-theme-toggle" id="mobileThemeToggle">
+        <i class="fas fa-sun"></i>
+        <span class="toggle-circle"></span>
+        <i class="fas fa-moon"></i>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-rocket"></i>
+          <span>SINCE 2023</span>
+        </div>
+        <h1 class="hero-title">
+          We Build <span class="gradient-text">Free Tools</span><br>
+          That Make Life Easier
+        </h1>
+        <p class="hero-subtitle">
+          SKULL X CORPORATION is dedicated to creating powerful, free online tools 
+          that help people accomplish more with less effort. No ads, no paywalls, just pure utility.
+        </p>
+        
+        <div class="hero-stats">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <div class="stat-content">
+              <h3>15+</h3>
+              <p>Free Tools</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <div class="stat-content">
+              <h3>500K+</h3>
+              <p>Happy Users</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <i class="fas fa-code"></i>
+            </div>
+            <div class="stat-content">
+              <h3>100%</h3>
+              <p>Open Source</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="visual-container">
+          <div class="floating-icon">
+            <i class="fas fa-compress-alt"></i>
+          </div>
+          <div class="floating-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="floating-icon">
+            <i class="fas fa-icons"></i>
+          </div>
+          <div class="floating-icon">
+            <i class="fas fa-magic"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+      <div class="section-header">
+        <h2><i class="fas fa-bullseye"></i> Our Mission</h2>
+        <p>What drives us to create amazing tools</p>
+      </div>
+      
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-unlock-alt"></i>
+          </div>
+          <h3>Accessibility First</h3>
+          <p>We believe powerful tools should be available to everyone, regardless of technical skills or budget.</p>
+        </div>
+        
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Privacy Focused</h3>
+          <p>Your data stays on your device. We never collect or store your personal information.</p>
+        </div>
+        
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Performance Driven</h3>
+          <p>Our tools are optimized for speed and efficiency, handling even the largest tasks with ease.</p>
+        </div>
+        
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Community Powered</h3>
+          <p>We listen to our users and constantly improve based on real feedback and needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="section-header">
+        <h2><i class="fas fa-users"></i> Meet The Team</h2>
+        <p>The passionate people behind SKULL X</p>
+      </div>
+      
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <h3>Alex Morgan</h3>
+          <p class="team-role">Lead Developer</p>
+          <p class="team-bio">Full-stack wizard with 10+ years of experience in web technologies.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+        
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-ninja"></i>
+          </div>
+          <h3>Sam Rivera</h3>
+          <p class="team-role">UI/UX Designer</p>
+          <p class="team-bio">Creates beautiful, intuitive interfaces that users love.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-dribbble"></i></a>
+            <a href="#"><i class="fab fa-behance"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="team-card">
+          <div class="team-avatar">
+            <i class="fas fa-user-secret"></i>
+          </div>
+          <h3>Jordan Chen</h3>
+          <p class="team-role">Product Manager</p>
+          <p class="team-bio">Ensures our tools solve real problems for real people.</p>
+          <div class="team-social">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-medium"></i></a>
+            <a href="#"><i class="fas fa-globe"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="section-header">
+        <h2><i class="fas fa-star"></i> Our Values</h2>
+        <p>The principles that guide everything we do</p>
+      </div>
+      
+      <div class="values-container">
+        <div class="value-item">
+          <div class="value-number">01</div>
+          <div class="value-content">
+            <h3>Simplicity</h3>
+            <p>Complex tools should have simple interfaces. We remove clutter and focus on what matters.</p>
+          </div>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-number">02</div>
+          <div class="value-content">
+            <h3>Transparency</h3>
+            <p>We're open about how our tools work. No hidden code, no shady data collection.</p>
+          </div>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-number">03</div>
+          <div class="value-content">
+            <h3>Innovation</h3>
+            <p>We constantly explore new technologies to deliver better solutions.</p>
+          </div>
+        </div>
+        
+        <div class="value-item">
+          <div class="value-number">04</div>
+          <div class="value-content">
+            <h3>Reliability</h3>
+            <p>Our tools work when you need them, every time. No exceptions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Showcase -->
+    <section class="tools-section">
+      <div class="section-header">
+        <h2><i class="fas fa-tools"></i> Our Popular Tools</h2>
+        <p>Check out some of our most loved creations</p>
+      </div>
+      
+      <div class="tools-grid">
+        <div class="tool-card">
+          <div class="tool-icon">
+            <i class="fas fa-compress-alt"></i>
+          </div>
+          <h3>Image Compressor</h3>
+          <p>Reduce image sizes without quality loss</p>
+          <a href="index.html" class="tool-link">
+            <i class="fas fa-arrow-right"></i> Try Now
+          </a>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <h3>PDF Converter</h3>
+          <p>Convert images to PDF instantly</p>
+          <a href="#" class="tool-link">
+            <i class="fas fa-arrow-right"></i> Try Now
+          </a>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-icon">
+            <i class="fas fa-icons"></i>
+          </div>
+          <h3>Icon Maker</h3>
+          <p>Create custom icons from images</p>
+          <a href="#" class="tool-link">
+            <i class="fas fa-arrow-right"></i> Try Now
+          </a>
+        </div>
+        
+        <div class="tool-card">
+          <div class="tool-icon">
+            <i class="fas fa-camera"></i>
+          </div>
+          <h3>Photo Editor</h3>
+          <p>Edit photos directly in browser</p>
+          <a href="#" class="tool-link">
+            <i class="fas fa-arrow-right"></i> Coming Soon
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Ready to Experience Our Tools?</h2>
+        <p>Join millions of users who trust SKULL X for their daily tasks</p>
+        <div class="cta-buttons">
+          <a href="index.html" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> Get Started
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fas fa-envelope"></i> Contact Us
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="section-header">
+        <h2><i class="fas fa-envelope"></i> Get In Touch</h2>
+        <p>We'd love to hear from you</p>
+      </div>
+      
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>contact@skullx.com</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Feedback</h3>
+              <p>We value your suggestions</p>
+            </div>
+          </div>
+          
+          <div class="contact-item">
+            <div class="contact-icon">
+              <i class="fas fa-code-branch"></i>
+            </div>
+            <div class="contact-details">
+              <h3>Open Source</h3>
+              <p>Contribute on GitHub</p>
+            </div>
+          </div>
+        </div>
+        
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+          </div>
+          <div class="form-group">
+            <input type="text" placeholder="Subject" required>
+          </div>
+          <div class="form-group">
+            <textarea placeholder="Your Message" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <i class="fas fa-skull"></i>
+          <div>
+            <h3>SKULL X</h3>
+            <p>CORPORATION</p>
+          </div>
+        </div>
+        <p class="footer-description">
+          Creating amazing free tools for everyone. 
+          No ads, no paywalls, just pure utility.
+        </p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Tools</h4>
+        <ul>
+          <li><a href="index.html">Image Compressor</a></li>
+          <li><a href="#">PDF Converter</a></li>
+          <li><a href="#">Icon Maker</a></li>
+          <li><a href="#">Photo Editor</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Connect</h4>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-discord"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+        <div class="newsletter">
+          <p>Stay updated with new tools</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email">
+            <button type="submit">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 SKULL X CORPORATION. All rights reserved.</p>
+      <p>Made with <i class="fas fa-heart"></i> for the developer community</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Script -->
+  <script src="about.js"></script>
+</body>
+</html>

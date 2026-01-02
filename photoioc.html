@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image to Icon Converter – Free Online Tool</title>
+  <meta name="description" content="Convert images to ICO, PNG icons online for free. Create favicon, app icons instantly.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Image Processing Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pica/9.0.1/pica.min.js"></script>
+  
+  <link rel="stylesheet" href="istyle.css">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-icons"></i>
+        <h1>Icon<span>Magic</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-history"></i> History</a>
+        <a href="#"><i class="fas fa-star"></i> Favorites</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <div class="toggle-circle"></div>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header-section">
+      <div class="header-content">
+        <h1 class="main-title">Image to <span class="highlight">Icon</span> Converter</h1>
+        <p class="subtitle">Convert images to ICO, PNG, and favicon formats instantly. Perfect for websites, apps, and devices.</p>
+        <div class="header-stats">
+          <div class="stat">
+            <i class="fas fa-bolt"></i>
+            <span>Batch Processing</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-shield-alt"></i>
+            <span>100% Private</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-infinity"></i>
+            <span>Unlimited Free</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-illustration">
+        <div class="icon-animation">
+          <div class="icon-grid">
+            <div class="icon-item">
+              <i class="fas fa-file-image"></i>
+            </div>
+            <div class="icon-item">
+              <i class="fas fa-arrow-right"></i>
+            </div>
+            <div class="icon-item">
+              <i class="fas fa-icons"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Left Panel: Upload & Options -->
+      <div class="panel left-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-cloud-upload-alt"></i> Upload Image</h2>
+          <p>Upload JPG, PNG, GIF, or WebP image to convert</p>
+        </div>
+        
+        <!-- Upload Area -->
+        <div class="upload-section">
+          <div class="upload-area" id="dropZone">
+            <div class="upload-icon">
+              <i class="fas fa-file-upload"></i>
+            </div>
+            <h3>Drag & Drop Image Here</h3>
+            <p>or click to browse files</p>
+            <span class="file-types">Supports: JPG, PNG, GIF, WEBP, BMP</span>
+            <input type="file" id="imageInput" accept="image/*" multiple>
+          </div>
+          
+          <div class="uploaded-images" id="uploadedImages">
+            <!-- Uploaded images will appear here -->
+          </div>
+        </div>
+
+        <!-- Image Preview -->
+        <div class="preview-section">
+          <div class="section-header">
+            <h3><i class="fas fa-image"></i> Image Preview</h3>
+            <button class="btn-clear" id="clearPreviewBtn">
+              <i class="fas fa-trash"></i> Clear All
+            </button>
+          </div>
+          
+          <div class="image-preview-container">
+            <div class="empty-preview" id="emptyPreview">
+              <i class="fas fa-images"></i>
+              <p>No image selected</p>
+              <span>Upload an image to preview</span>
+            </div>
+            <div class="image-preview" id="imagePreview">
+              <!-- Image will appear here -->
+            </div>
+            <div class="image-info" id="imageInfo">
+              <!-- Image info will appear here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Icon Format Selection -->
+        <div class="format-section">
+          <div class="section-header">
+            <h3><i class="fas fa-file-export"></i> Output Format</h3>
+          </div>
+          
+          <div class="format-tabs">
+            <button class="format-tab active" data-format="ico">
+              <i class="fas fa-file-image"></i>
+              <span>ICO</span>
+              <small>Windows Icon</small>
+            </button>
+            <button class="format-tab" data-format="png">
+              <i class="fas fa-file-image"></i>
+              <span>PNG</span>
+              <small>Transparent</small>
+            </button>
+            <button class="format-tab" data-format="favicon">
+              <i class="fas fa-globe"></i>
+              <span>Favicon</span>
+              <small>Website Icon</small>
+            </button>
+            <button class="format-tab" data-format="icns">
+              <i class="fab fa-apple"></i>
+              <span>ICNS</span>
+              <small>Mac Icon</small>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Settings & Download -->
+      <div class="panel right-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-cogs"></i> Icon Settings</h2>
+          <p>Customize your icon output</p>
+        </div>
+
+        <!-- Icon Sizes -->
+        <div class="settings-section">
+          <div class="section-header">
+            <h3><i class="fas fa-expand-alt"></i> Icon Sizes</h3>
+            <span class="selected-count" id="selectedSizesCount">0 selected</span>
+          </div>
+          
+          <div class="sizes-grid">
+            <div class="size-option" data-size="16">
+              <input type="checkbox" id="size16" checked>
+              <label for="size16">
+                <span class="size-badge">16x16</span>
+                <span class="size-desc">Small</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="32">
+              <input type="checkbox" id="size32" checked>
+              <label for="size32">
+                <span class="size-badge">32x32</span>
+                <span class="size-desc">Medium</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="48">
+              <input type="checkbox" id="size48" checked>
+              <label for="size48">
+                <span class="size-badge">48x48</span>
+                <span class="size-desc">Large</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="64">
+              <input type="checkbox" id="size64">
+              <label for="size64">
+                <span class="size-badge">64x64</span>
+                <span class="size-desc">X-Large</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="128">
+              <input type="checkbox" id="size128">
+              <label for="size128">
+                <span class="size-badge">128x128</span>
+                <span class="size-desc">HD</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="256">
+              <input type="checkbox" id="size256">
+              <label for="size256">
+                <span class="size-badge">256x256</span>
+                <span class="size-desc">Retina</span>
+              </label>
+            </div>
+            <div class="size-option" data-size="512">
+              <input type="checkbox" id="size512">
+              <label for="size512">
+                <span class="size-badge">512x512</span>
+                <span class="size-desc">High Res</span>
+              </label>
+            </div>
+          </div>
+          
+          <div class="size-presets">
+            <button class="preset-btn" data-preset="favicon">
+              <i class="fas fa-globe"></i> Favicon Set
+            </button>
+            <button class="preset-btn" data-preset="windows">
+              <i class="fab fa-windows"></i> Windows Set
+            </button>
+            <button class="preset-btn" data-preset="apple">
+              <i class="fab fa-apple"></i> Apple Set
+            </button>
+            <button class="preset-btn" data-preset="android">
+              <i class="fab fa-android"></i> Android Set
+            </button>
+          </div>
+        </div>
+
+        <!-- Additional Settings -->
+        <div class="settings-section">
+          <div class="section-header">
+            <h3><i class="fas fa-sliders-h"></i> Additional Settings</h3>
+          </div>
+          
+          <div class="additional-settings">
+            <div class="setting-item">
+              <label for="quality">
+                <i class="fas fa-chart-line"></i>
+                <span>Quality</span>
+              </label>
+              <div class="slider-container">
+                <input type="range" id="quality" min="50" max="100" value="90">
+                <span class="slider-value" id="qualityValue">90%</span>
+              </div>
+            </div>
+            
+            <div class="setting-item">
+              <label for="background">
+                <i class="fas fa-fill-drip"></i>
+                <span>Background</span>
+              </label>
+              <div class="color-picker">
+                <input type="color" id="backgroundColor" value="#ffffff">
+                <span class="color-value">#FFFFFF</span>
+              </div>
+            </div>
+            
+            <div class="setting-item">
+              <label for="cropMode">
+                <i class="fas fa-crop"></i>
+                <span>Crop Mode</span>
+              </label>
+              <select id="cropMode">
+                <option value="fit">Fit (Keep Aspect)</option>
+                <option value="fill">Fill (Crop to Fit)</option>
+                <option value="stretch">Stretch (Distort)</option>
+              </select>
+            </div>
+            
+            <div class="setting-item">
+              <label for="borderRadius">
+                <i class="fas fa-circle"></i>
+                <span>Round Corners</span>
+              </label>
+              <div class="slider-container">
+                <input type="range" id="borderRadius" min="0" max="50" value="0">
+                <span class="slider-value" id="borderRadiusValue">0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview -->
+        <div class="preview-section">
+          <div class="section-header">
+            <h3><i class="fas fa-eye"></i> Icon Preview</h3>
+          </div>
+          
+          <div class="icon-preview-container">
+            <div class="empty-preview" id="emptyIconPreview">
+              <i class="fas fa-icons"></i>
+              <p>No icon generated</p>
+              <span>Upload image and click convert</span>
+            </div>
+            <div class="icon-preview-grid" id="iconPreviewGrid">
+              <!-- Icon previews will appear here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Convert Button -->
+        <button class="btn-convert" id="convertBtn">
+          <i class="fas fa-magic"></i> Convert to Icon
+          <span class="btn-badge">Free</span>
+        </button>
+
+        <!-- Download Options -->
+        <div class="download-section">
+          <div class="section-header">
+            <h3><i class="fas fa-download"></i> Download Options</h3>
+          </div>
+          
+          <div class="download-options">
+            <div class="download-option">
+              <input type="radio" id="singleZip" name="downloadMode" value="zip" checked>
+              <label for="singleZip">
+                <i class="fas fa-file-archive"></i>
+                <div>
+                  <span>ZIP Archive</span>
+                  <small>All sizes in one ZIP file</small>
+                </div>
+              </label>
+            </div>
+            
+            <div class="download-option">
+              <input type="radio" id="singleFile" name="downloadMode" value="single">
+              <label for="singleFile">
+                <i class="fas fa-file"></i>
+                <div>
+                  <span>Single File</span>
+                  <small>Multi-size ICO/ICNS only</small>
+                </div>
+              </label>
+            </div>
+            
+            <div class="download-option">
+              <input type="radio" id="separateFiles" name="downloadMode" value="separate">
+              <label for="separateFiles">
+                <i class="fas fa-folder"></i>
+                <div>
+                  <span>Separate Files</span>
+                  <small>Each size as separate file</small>
+                </div>
+              </label>
+            </div>
+          </div>
+          
+          <button class="btn-download" id="downloadBtn" disabled>
+            <i class="fas fa-download"></i> Download Icons
+            <span class="download-info" id="downloadInfo">0 files</span>
+          </button>
+          
+          <div class="share-options">
+            <p>Share your icon:</p>
+            <div class="share-buttons">
+              <button class="share-btn">
+                <i class="fab fa-twitter"></i>
+              </button>
+              <button class="share-btn">
+                <i class="fab fa-facebook-f"></i>
+              </button>
+              <button class="share-btn">
+                <i class="fab fa-whatsapp"></i>
+              </button>
+              <button class="share-btn" id="copyIconBtn">
+                <i class="fas fa-copy"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2>Why Choose Our Icon Converter?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Lightning Fast</h3>
+          <p>Convert images to icons in seconds</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>100% Private</h3>
+          <p>All processing happens in your browser</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Multi-Format</h3>
+          <p>ICO, PNG, Favicon, ICNS support</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <h3>Unlimited Free</h3>
+          <p>No limits, no watermarks, no registration</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tutorial Section -->
+    <section class="tutorial-section">
+      <h2>How to Use Icon Converter</h2>
+      <div class="tutorial-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>Upload Image</h3>
+            <p>Drag & drop or click to upload your JPG, PNG, GIF, or WebP image</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>Customize Settings</h3>
+            <p>Choose icon format, sizes, quality, and other options</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>Preview & Convert</h3>
+            <p>See real-time preview and click convert to generate icons</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>Download</h3>
+            <p>Download as ZIP archive, single file, or separate files</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fas fa-icons"></i>
+        <h3>Icon<span>Magic</span></h3>
+      </div>
+      <p>Free Icon Converter • 2023 • Made with <i class="fas fa-heart"></i></p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">API</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSZip Library for ZIP creation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <!-- FileSaver for saving files -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  
+  <script src="iscript.js"></script>
+</body>
+</html>

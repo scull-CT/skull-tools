@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator - Secure & Strong Passwords</title>
+    <link rel="stylesheet" href="passtyle.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="background-animation">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-lock"></i>
+                <h1>Secure<span>Pass</span></h1>
+            </div>
+            <p class="tagline">Generate Strong & Secure Passwords Instantly</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Password Display -->
+            <div class="password-display">
+                <div class="password-field" id="passwordField">
+                    <span id="generatedPassword">Click Generate to create password</span>
+                    <div class="password-strength" id="passwordStrength">
+                        <span class="strength-text">Strength: </span>
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthFill"></div>
+                        </div>
+                        <span class="strength-level" id="strengthLevel">None</span>
+                    </div>
+                </div>
+                <button class="copy-btn" id="copyBtn" title="Copy to Clipboard">
+                    <i class="far fa-copy"></i>
+                </button>
+                <button class="refresh-btn" id="refreshBtn" title="Generate New">
+                    <i class="fas fa-redo"></i>
+                </button>
+            </div>
+
+            <!-- Password Options -->
+            <div class="options-section">
+                <h2><i class="fas fa-sliders-h"></i> Password Settings</h2>
+                
+                <!-- Length Control -->
+                <div class="option-group">
+                    <div class="option-header">
+                        <label for="lengthSlider">
+                            <i class="fas fa-ruler"></i> Password Length
+                        </label>
+                        <span class="length-value" id="lengthValue">12</span>
+                    </div>
+                    <input type="range" id="lengthSlider" min="6" max="32" value="12" class="slider">
+                    <div class="length-markers">
+                        <span>6</span>
+                        <span>12</span>
+                        <span>18</span>
+                        <span>24</span>
+                        <span>32</span>
+                    </div>
+                </div>
+
+                <!-- Character Options -->
+                <div class="option-group">
+                    <h3><i class="fas fa-key"></i> Include Characters</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="uppercase" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <i class="fas fa-text-height"></i> Uppercase Letters (A-Z)
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="lowercase" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <i class="fas fa-text-height"></i> Lowercase Letters (a-z)
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="numbers" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <i class="fas fa-hashtag"></i> Numbers (0-9)
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="symbols" checked>
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                <i class="fas fa-asterisk"></i> Symbols (!@#$%^&*)
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="option-group">
+                    <h3><i class="fas fa-cogs"></i> Advanced Options</h3>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="excludeSimilar">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                Exclude Similar Characters (i, l, 1, o, 0)
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="excludeAmbiguous">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                Exclude Ambiguous Characters ({ } [ ] ( ) / \ ' " ` ~)
+                            </span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="noRepeating">
+                            <span class="checkbox-custom"></span>
+                            <span class="checkbox-text">
+                                No Repeating Characters
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Password Presets -->
+                <div class="option-group">
+                    <h3><i class="fas fa-bolt"></i> Quick Presets</h3>
+                    <div class="preset-buttons">
+                        <button class="preset-btn" data-preset="basic">
+                            <i class="fas fa-user"></i> Basic (8 chars)
+                        </button>
+                        <button class="preset-btn" data-preset="strong">
+                            <i class="fas fa-shield-alt"></i> Strong (12 chars)
+                        </button>
+                        <button class="preset-btn" data-preset="very-strong">
+                            <i class="fas fa-lock"></i> Very Strong (16 chars)
+                        </button>
+                        <button class="preset-btn" data-preset="memorable">
+                            <i class="fas fa-brain"></i> Memorable
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn generate-btn" id="generateBtn">
+                    <i class="fas fa-bolt"></i> Generate Password
+                </button>
+                <button class="btn save-btn" id="saveBtn">
+                    <i class="far fa-save"></i> Save Password
+                </button>
+                <button class="btn history-btn" id="historyBtn">
+                    <i class="fas fa-history"></i> View History
+                </button>
+            </div>
+
+            <!-- Password History -->
+            <div class="history-section" id="historySection">
+                <div class="history-header">
+                    <h3><i class="fas fa-history"></i> Generated Passwords</h3>
+                    <button class="clear-history" id="clearHistory">
+                        <i class="fas fa-trash"></i> Clear All
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- History items will be added here -->
+                    <div class="empty-history">
+                        <i class="fas fa-key"></i>
+                        <p>No passwords generated yet</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Password Tips -->
+            <div class="tips-section">
+                <h3><i class="fas fa-lightbulb"></i> Password Security Tips</h3>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                        <p>Use at least 12 characters for strong passwords</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                        <p>Combine letters, numbers, and symbols</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                        <p>Avoid using personal information</p>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-long-arrow-alt-right"></i>
+                        <p>Use unique passwords for each account</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-lock"></i>
+                    <h3>Secure<span>Pass</span></h3>
+                </div>
+                <p class="disclaimer">
+                    <i class="fas fa-info-circle"></i> 
+                    All passwords are generated locally in your browser and never sent to any server.
+                </p>
+                <div class="footer-links">
+                    <a href="#"><i class="fas fa-shield-alt"></i> Security</a>
+                    <a href="#"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                </div>
+                <p class="copyright">© 2023 SecurePass Generator • Made with <i class="fas fa-heart"></i> for security</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="passcript.js"></script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fast Online Tools – Free & Easy Tools for Everyone</title>
+  <meta name="description" content="Free online tools like Image Compressor, Calculator, Text Tools. Fast, secure and easy to use.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-bolt"></i>
+        <h1>Fast<span>Tools</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+        <a href="alltole.html" class="nav-link"><i class="fas fa-tools"></i> All Tools</a>
+      
+        <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> About</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="btn-signin"><i class="fas fa-user"></i> Sign In</button>
+      </div>
+      <div class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h2 class="hero-title">Powerful Online Tools <span class="gradient-text">For Everyone</span></h2>
+        <p class="hero-subtitle">Free, fast, and secure tools to simplify your daily tasks. No registration required.</p>
+        <div class="hero-stats">
+          <div class="stat">
+            <h3>25+</h3>
+            <p>Tools Available</p>
+          </div>
+          <div class="stat">
+            <h3>100%</h3>
+            <p>Free Forever</p>
+          </div>
+          <div class="stat">
+            <h3>0</h3>
+            <p>Registration Needed</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-illustration">
+        <div class="illustration-circle"></div>
+        <div class="illustration-circle"></div>
+        <div class="illustration-circle"></div>
+        <i class="fas fa-tools illustration-icon"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-container">
+          <div class="search-box">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search for a tool (e.g., PDF, Image, Calculator)...">
+            <button class="search-btn" onclick="goToTools()">Search</button>
+
+          </div>
+          <div class="search-tags">
+            <span class="tag">Popular:</span>
+            <a href="#" class="tag-link">PDF Converter</a>
+            <a href="#" class="tag-link">Image Compressor</a>
+            <a href="#" class="tag-link">Password Generator</a>
+            <a href="#" class="tag-link">QR Code</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Ad Section -->
+    
+<div class="ad-container">
+  <span class="close-ad" onclick="closeAd()">✖</span>
+  <p>Your Ad Here - Contact us at - sagarbos934@gmail.com</p>
+</div>
+
+     
+
+      <!-- Tools Grid -->
+      <section class="tools-section">
+        <div class="section-header">
+          <h2>Most Popular Tools</h2>
+          <p>Handpicked tools used by thousands daily</p>
+        </div>
+        
+        <div class="tools-grid">
+          <!-- Tool Card 1 - Image to PDF -->
+          <div class="tool-card" data-category="image">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-file-pdf"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">Image to PDF</h3>
+            <p class="card-desc">Convert JPG, PNG, GIF to PDF with high quality.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-image"></i> Image Tools</span>
+              <a href="phototopdf.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Tool Card 2 - Image to Icon -->
+          <div class="tool-card" data-category="image">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-icons"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">Image to Icon</h3>
+            <p class="card-desc">Convert images to ICO format for websites & apps.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-image"></i> Image Tools</span>
+              <a href="photoioc.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Tool Card 3 - Age Calculator -->
+          <div class="tool-card" data-category="calculator">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-calculator"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">Age Calculator</h3>
+            <p class="card-desc">Calculate exact age in years, months, days & seconds.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-calculator"></i> Calculators</span>
+              <a href="agecalulater.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Tool Card 4 - Password Generator -->
+          <div class="tool-card" data-category="security">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-lock"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">Password Generator</h3>
+            <p class="card-desc">Create strong, secure passwords with custom options.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-shield-alt"></i> Security</span>
+              <a href="pass.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Tool Card 5 - Image Compressor -->
+          <div class="tool-card" data-category="image">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-compress-alt"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">Image Compressor</h3>
+            <p class="card-desc">Reduce image file size without losing quality.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-image"></i> Image Tools</span>
+              <a href="photocomprase.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <!-- Tool Card 6 - QR Code Generator -->
+          <div class="tool-card" data-category="generator">
+            <div class="card-header">
+              <div class="card-icon">
+                <i class="fas fa-qrcode"></i>
+              </div>
+              <div class="card-actions">
+                <button class="card-action-btn"><i class="fas fa-star"></i></button>
+                <button class="card-action-btn"><i class="fas fa-share-alt"></i></button>
+              </div>
+            </div>
+            <h3 class="card-title">QR Code Generator</h3>
+            <p class="card-desc">Create custom QR codes for URLs, text, contacts.</p>
+            <div class="card-footer">
+              <span class="card-tag"><i class="fas fa-barcode"></i> Generators</span>
+              <a href="qrcode.html" class="card-link">Use Tool <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+
+        
+      </section>
+
+      <!-- Categories Section -->
+      <section class="categories-section">
+        <div class="section-header">
+          <h2>Browse By Category</h2>
+          <p>Find tools based on what you need</p>
+        </div>
+        
+        <div class="categories-grid">
+          <div class="category-card" data-category="image">
+            <div class="category-icon">
+              <i class="fas fa-image"></i>
+            </div>
+            <h3>Image Tools</h3>
+            <p>8 tools available</p>
+          </div>
+          
+          <div class="category-card" data-category="text">
+            <div class="category-icon">
+              <i class="fas fa-font"></i>
+            </div>
+            <h3>Text Tools</h3>
+            <p>6 tools available</p>
+          </div>
+          
+          <div class="category-card" data-category="calculator">
+            <div class="category-icon">
+              <i class="fas fa-calculator"></i>
+            </div>
+            <h3>Calculators</h3>
+            <p>5 tools available</p>
+          </div>
+          
+          <div class="category-card" data-category="security">
+            <div class="category-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Security</h3>
+            <p>4 tools available</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo">
+            <i class="fas fa-bolt"></i>
+            <h1>Fast<span>Tools</span></h1>
+          </div>
+          <p class="footer-desc">Free online tools to simplify your daily tasks. No registration, no limits.</p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#">Image Tools</a></li>
+            <li><a href="#">PDF Tools</a></li>
+            <li><a href="#">Calculators</a></li>
+            <li><a href="#">Text Tools</a></li>
+            <li><a href="#">Security Tools</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col">
+          <h4>Subscribe</h4>
+          <p>Get updates on new tools and features.</p>
+          <div class="subscribe-box">
+            <input type="email" placeholder="Your email">
+            <button><i class="fas fa-paper-plane"></i></button>
+          </div>
+          <p class="copyright">© 2026 Fast Online Tools. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

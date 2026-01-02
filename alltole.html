@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>All Tools - SKULL X CORPORATION</title>
+  <meta name="description" content="Explore all free online tools by SKULL X CORPORATION. Image compressors, PDF converters, icon makers and more.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="tools.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠️</text></svg>">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <div class="logo-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="logo-text">
+          <h1>SKULL <span>X</span></h1>
+          <p class="logo-tagline">ALL TOOLS</p>
+        </div>
+      </div>
+      
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a>
+        <a href="#" class="active"><i class="fas fa-th-large"></i> <span>All Tools</span></a>
+        <a href="about.html"><i class="fas fa-info-circle"></i> <span>About</span></a>
+        <a href="#contact"><i class="fas fa-envelope"></i> <span>Contact</span></a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <span class="toggle-circle"></span>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+      
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <a href="all-tools.html" class="active"><i class="fas fa-th-large"></i> All Tools</a>
+      <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+      <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
+      <button class="theme-toggle mobile-theme-toggle" id="mobileThemeToggle">
+        <i class="fas fa-sun"></i>
+        <span class="toggle-circle"></span>
+        <i class="fas fa-moon"></i>
+        <span>Toggle Theme</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-crown"></i>
+          <span>FREE FOREVER • NO REGISTRATION</span>
+        </div>
+        <h1 class="hero-title">
+          All <span class="gradient-text">Powerful Tools</span><br>
+          In One Place
+        </h1>
+        <p class="hero-subtitle">
+          Discover our collection of free online tools designed to make your work easier, 
+          faster, and more efficient. No downloads, no sign-ups, just pure productivity.
+        </p>
+        
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search tools...">
+          <div class="search-filters">
+            <span>Filter by:</span>
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="image">Images</button>
+            <button class="filter-btn" data-filter="pdf">PDF</button>
+            <button class="filter-btn" data-filter="video">Video</button>
+            <button class="filter-btn" data-filter="audio">Audio</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-visual">
+        <div class="tool-icons-grid">
+          <div class="tool-icon-item">
+            <i class="fas fa-compress-alt"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-icons"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-video"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-music"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-code"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-palette"></i>
+          </div>
+          <div class="tool-icon-item">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Tools -->
+    <section class="featured-section">
+      <div class="section-header">
+        <h2><i class="fas fa-star"></i> Featured Tools</h2>
+        <p>Most popular tools used by thousands daily</p>
+      </div>
+      
+      <div class="featured-grid">
+        <div class="featured-tool-card">
+          <div class="tool-badge">🔥 Most Popular</div>
+          <div class="tool-icon">
+            <i class="fas fa-compress-alt"></i>
+          </div>
+          <div class="tool-content">
+            <h3>Image Compressor</h3>
+            <p class="tool-description">Reduce image sizes by up to 90% without losing quality</p>
+            <div class="tool-stats">
+              <div class="stat">
+                <i class="fas fa-users"></i>
+                <span>500K+ Users</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-bolt"></i>
+                <span>Instant</span>
+              </div>
+            </div>
+            <div class="tool-tags">
+              <span class="tag">Images</span>
+              <span class="tag">Optimization</span>
+            </div>
+          </div>
+          <a href="index.html" class="tool-action-btn">
+            <i class="fas fa-arrow-right"></i> Use Tool
+          </a>
+        </div>
+        
+        <div class="featured-tool-card">
+          <div class="tool-badge">🆕 Just Added</div>
+          <div class="tool-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <div class="tool-content">
+            <h3>Image to PDF</h3>
+            <p class="tool-description">Convert multiple images to PDF with custom layouts</p>
+            <div class="tool-stats">
+              <div class="stat">
+                <i class="fas fa-users"></i>
+                <span>300K+ Users</span>
+              </div>
+              <div class="stat">
+                <i class="fas fa-bolt"></i>
+                <span>Fast</span>
+              </div>
+            </div>
+            <div class="tool-tags">
+              <span class="tag">PDF</span>
+              <span class="tag">Images</span>
+              <span class="tag">Conversion</span>
+            </div>
+          </div>
+          <a href="#" class="tool-action-btn">
+            <i class="fas fa-arrow-right"></i> Use Tool
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Tools Grid -->
+    <section class="tools-section">
+      <div class="section-header">
+        <div class="section-title-row">
+          <h2><i class="fas fa-th-large"></i> All Tools</h2>
+          <span class="tool-count" id="toolCount">24 Tools Available</span>
+        </div>
+        <p>Browse our complete collection of free online tools</p>
+      </div>
+      
+      <div class="tools-grid" id="toolsGrid">
+        <!-- Tools will be populated by JavaScript -->
+      </div>
+      
+      <div class="load-more">
+        <button class="btn btn-secondary" id="loadMoreBtn">
+          <i class="fas fa-sync-alt"></i> Load More Tools
+        </button>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+      <div class="section-header">
+        <h2><i class="fas fa-folder"></i> Browse by Category</h2>
+        <p>Find tools organized by their purpose</p>
+      </div>
+      
+      <div class="categories-grid">
+        <a href="#" class="category-card" data-category="image">
+          <div class="category-icon">
+            <i class="fas fa-image"></i>
+          </div>
+          <h3>Image Tools</h3>
+          <p class="category-count">8 Tools</p>
+          <p class="category-desc">Compress, convert, edit and optimize images</p>
+        </a>
+        
+        <a href="#" class="category-card" data-category="pdf">
+          <div class="category-icon">
+            <i class="fas fa-file-pdf"></i>
+          </div>
+          <h3>PDF Tools</h3>
+          <p class="category-count">6 Tools</p>
+          <p class="category-desc">Convert, merge, split and edit PDF files</p>
+        </a>
+        
+        <a href="#" class="category-card" data-category="video">
+          <div class="category-icon">
+            <i class="fas fa-video"></i>
+          </div>
+          <h3>Video Tools</h3>
+          <p class="category-count">5 Tools</p>
+          <p class="category-desc">Convert, compress and edit videos online</p>
+        </a>
+        
+        <a href="#" class="category-card" data-category="audio">
+          <div class="category-icon">
+            <i class="fas fa-music"></i>
+          </div>
+          <h3>Audio Tools</h3>
+          <p class="category-count">3 Tools</p>
+          <p class="category-desc">Convert, edit and extract audio from files</p>
+        </a>
+        
+        <a href="#" class="category-card" data-category="text">
+          <div class="category-icon">
+            <i class="fas fa-font"></i>
+          </div>
+          <h3>Text Tools</h3>
+          <p class="category-count">4 Tools</p>
+          <p class="category-desc">Format, convert and analyze text content</p>
+        </a>
+        
+        <a href="#" class="category-card" data-category="developer">
+          <div class="category-icon">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3>Developer Tools</h3>
+          <p class="category-count">8 Tools</p>
+          <p class="category-desc">Code formatters, validators and converters</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-section">
+      <div class="section-header">
+        <h2><i class="fas fa-check-circle"></i> Why Choose Our Tools?</h2>
+        <p>Here's what makes our tools stand out</p>
+      </div>
+      
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3>100% Secure</h3>
+          <p>All processing happens in your browser. We never see your files.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h3>Blazing Fast</h3>
+          <p>Optimized algorithms for instant results, even with large files.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <h3>No Limits</h3>
+          <p>Unlimited usage, no watermarks, no hidden fees.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Mobile Friendly</h3>
+          <p>Works perfectly on all devices, anywhere.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-cloud"></i>
+          </div>
+          <h3>No Installation</h3>
+          <p>Use directly in your browser, no downloads required.</p>
+        </div>
+        
+        <div class="why-card">
+          <div class="why-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Community Driven</h3>
+          <p>Tools built based on user feedback and needs.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>Can't Find What You Need?</h2>
+        <p>Suggest a new tool and we'll build it for you</p>
+        <a href="#suggest-tool" class="btn btn-primary">
+          <i class="fas fa-lightbulb"></i> Suggest a Tool
+        </a>
+      </div>
+    </section>
+
+    <!-- Recent Updates -->
+    <section class="updates-section">
+      <div class="section-header">
+        <h2><i class="fas fa-sync-alt"></i> Recent Updates</h2>
+        <p>Latest improvements and new tool releases</p>
+      </div>
+      
+      <div class="updates-timeline">
+        <div class="update-item">
+          <div class="update-date">Today</div>
+          <div class="update-content">
+            <h3>Image Compressor Enhanced</h3>
+            <p>Added batch processing and new compression algorithms</p>
+          </div>
+        </div>
+        
+        <div class="update-item">
+          <div class="update-date">2 days ago</div>
+          <div class="update-content">
+            <h3>New Tool: Video Converter</h3>
+            <p>Convert videos between 50+ formats in browser</p>
+          </div>
+        </div>
+        
+        <div class="update-item">
+          <div class="update-date">1 week ago</div>
+          <div class="update-content">
+            <h3>Mobile Optimization</h3>
+            <p>All tools now optimized for mobile devices</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suggest Tool Form -->
+    <section class="suggest-section" id="suggest-tool">
+      <div class="section-header">
+        <h2><i class="fas fa-lightbulb"></i> Suggest a Tool</h2>
+        <p>Help us build the tools you need</p>
+      </div>
+      
+      <form class="suggest-form" id="suggestForm">
+        <div class="form-group">
+          <label for="toolName">Tool Name *</label>
+          <input type="text" id="toolName" placeholder="What should we call it?" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="toolDescription">What should it do? *</label>
+          <textarea id="toolDescription" rows="3" placeholder="Describe what problem this tool would solve..." required></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label for="toolCategory">Category</label>
+          <select id="toolCategory">
+            <option value="image">Image Tools</option>
+            <option value="pdf">PDF Tools</option>
+            <option value="video">Video Tools</option>
+            <option value="audio">Audio Tools</option>
+            <option value="text">Text Tools</option>
+            <option value="developer">Developer Tools</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="userEmail">Your Email (optional)</label>
+          <input type="email" id="userEmail" placeholder="We'll notify you when it's ready">
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+          <i class="fas fa-paper-plane"></i> Submit Suggestion
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <div class="footer-logo">
+          <i class="fas fa-tools"></i>
+          <div>
+            <h3>SKULL X</h3>
+            <p>TOOLS COLLECTION</p>
+          </div>
+        </div>
+        <p class="footer-description">
+          Free online tools for everyday tasks. 
+          No registration, no limits, just productivity.
+        </p>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="all-tools.html">All Tools</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="index.html">Image Compressor</a></li>
+          <li><a href="#">PDF Converter</a></li>
+          <li><a href="#">Icon Maker</a></li>
+          <li><a href="#">Video Compressor</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h4>Stay Updated</h4>
+        <div class="newsletter">
+          <p>Get notified about new tools</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="Your email address">
+            <button type="submit">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="social-link">
+            <i class="fab fa-discord"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2023 SKULL X CORPORATION. All rights reserved.</p>
+      <p>Made with <i class="fas fa-heart"></i> for creators worldwide</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Script -->
+  <script src="tools.js"></script>
+</body>
+</html>

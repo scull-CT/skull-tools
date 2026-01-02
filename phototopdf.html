@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Image to PDF Converter – Free Online Tool</title>
+  <meta name="description" content="Convert image to PDF online for free. Fast, secure and easy to use.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="pstyle.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+  </div>
+
+
+    <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-file-pdf"></i>
+        <h1>PDF<span>Magic</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-history"></i> History</a>
+        <a href="#"><i class="fas fa-star"></i> Favorites</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <div class="toggle-circle"></div>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+    <main class="main-content">
+      <div class="hero-section">
+        <h2 class="hero-title">Convert Images to <span class="highlight">PDF</span> Instantly</h2>
+        <p class="hero-subtitle">Drag, drop, convert. No watermarks, no limits.</p>
+        
+        <div class="upload-area" id="dropZone">
+          <div class="upload-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h3>Drop your image here</h3>
+          <p>or click to browse</p>
+          <span class="file-types">Supports: JPG, PNG, WEBP, GIF, BMP</span>
+          <input type="file" id="imageInput" accept="image/*" multiple>
+        </div>
+
+        <div class="preview-section">
+          <h3><i class="fas fa-images"></i> Preview</h3>
+          <div class="image-grid" id="imageGrid">
+            <div class="empty-state">
+              <i class="fas fa-image"></i>
+              <p>No images selected yet</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="control-group">
+            <div class="control-item">
+              <label for="pageSize"><i class="fas fa-expand"></i> Page Size</label>
+              <select id="pageSize">
+                <option value="a4">A4 (210 × 297 mm)</option>
+                <option value="letter">Letter (8.5 × 11 in)</option>
+                <option value="legal">Legal (8.5 × 14 in)</option>
+                <option value="fit">Fit to Image</option>
+              </select>
+            </div>
+            
+            <div class="control-item">
+              <label for="orientation"><i class="fas fa-sync-alt"></i> Orientation</label>
+              <select id="orientation">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+                <option value="auto">Auto</option>
+              </select>
+            </div>
+
+            <div class="control-item">
+              <label for="margin"><i class="fas fa-border-style"></i> Margin</label>
+              <select id="margin">
+                <option value="10">Small (10mm)</option>
+                <option value="20" selected>Medium (20mm)</option>
+                <option value="30">Large (30mm)</option>
+                <option value="0">No Margin</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-secondary" id="clearBtn">
+              <i class="fas fa-trash-alt"></i> Clear All
+            </button>
+            <button class="btn btn-primary" onclick="convertToPDF()" id="convertBtn">
+              <i class="fas fa-magic"></i> Convert to PDF
+            </button>
+          </div>
+        </div>
+
+        <div class="features">
+          <div class="feature">
+            <i class="fas fa-shield-alt"></i>
+            <h4>Secure & Private</h4>
+            <p>All processing happens in your browser</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-bolt"></i>
+            <h4>Lightning Fast</h4>
+            <p>Convert multiple images in seconds</p>
+          </div>
+          <div class="feature">
+            <i class="fas fa-infinity"></i>
+            <h4>No Limits</h4>
+            <p>Unlimited conversions, completely free</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Made with <i class="fas fa-heart"></i> by SKULL X CORPORATION • 2026 • <a href="#">Privacy Policy</a></p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="pscript.js"></script>
+</body>
+</html>

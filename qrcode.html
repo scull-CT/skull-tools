@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text to QR Code Generator – Free Online Tool</title>
+  <meta name="description" content="Convert text to QR code online for free. Fast and secure QR generator.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- QR Code Library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  
+  <link rel="stylesheet" href="qstyle.css">
+</head>
+<body>
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-circle circle-1"></div>
+    <div class="gradient-circle circle-2"></div>
+    <div class="gradient-circle circle-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fas fa-qrcode"></i>
+        <h1>QR<span>Magic</span></h1>
+      </div>
+      <div class="nav-links">
+        <a href="index.html"><i class="fas fa-home"></i> Home</a>
+        <a href="#"><i class="fas fa-history"></i> History</a>
+        <a href="#"><i class="fas fa-star"></i> Favorites</a>
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-sun"></i>
+          <div class="toggle-circle"></div>
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header-section">
+      <div class="header-content">
+        <h1 class="main-title">QR Code <span class="highlight">Generator</span></h1>
+        <p class="subtitle">Create beautiful QR codes for URLs, text, contact info, WiFi and more - completely free!</p>
+        <div class="header-stats">
+          <div class="stat">
+            <i class="fas fa-bolt"></i>
+            <span>Instant Generation</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-shield-alt"></i>
+            <span>No Data Stored</span>
+          </div>
+          <div class="stat">
+            <i class="fas fa-infinity"></i>
+            <span>Unlimited Free</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-illustration">
+        <div class="qr-animation">
+          <div class="qr-grid">
+            <!-- QR code pattern animation -->
+            <div class="qr-row" v-for="n in 21"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-wrapper">
+      <!-- Left Panel: Input & Options -->
+      <div class="panel left-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-edit"></i> QR Code Content</h2>
+          <p>Enter the text or URL you want to encode</p>
+        </div>
+        
+        <!-- Content Type Selector -->
+        <div class="content-type-selector">
+          <div class="type-tabs">
+            <button class="type-tab active" data-type="text">
+              <i class="fas fa-font"></i> Text
+            </button>
+            <button class="type-tab" data-type="url">
+              <i class="fas fa-link"></i> URL
+            </button>
+            <button class="type-tab" data-type="wifi">
+              <i class="fas fa-wifi"></i> WiFi
+            </button>
+            <button class="type-tab" data-type="contact">
+              <i class="fas fa-address-card"></i> Contact
+            </button>
+          </div>
+        </div>
+
+        <!-- Text Input Area -->
+        <div class="input-section active" id="textInputSection">
+          <div class="input-header">
+            <label for="textInput"><i class="fas fa-pen"></i> Enter Your Text</label>
+            <div class="char-count">
+              <span id="charCount">0</span> characters
+            </div>
+          </div>
+          <textarea id="textInput" placeholder="Type your text here... You can enter URLs, phone numbers, email addresses, or any text you want to convert to QR code."></textarea>
+          <div class="input-footer">
+            <button class="btn-clear" id="clearBtn">
+              <i class="fas fa-eraser"></i> Clear
+            </button>
+            <div class="input-actions">
+              <button class="btn-action" id="pasteBtn">
+                <i class="fas fa-paste"></i> Paste
+              </button>
+              <button class="btn-action" id="exampleBtn">
+                <i class="fas fa-lightbulb"></i> Example
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- WiFi Input Section (Hidden by default) -->
+        <div class="input-section" id="wifiInputSection">
+          <div class="form-group">
+            <label><i class="fas fa-network-wired"></i> Network Name (SSID)</label>
+            <input type="text" id="wifiSsid" placeholder="Your WiFi network name">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-key"></i> Password</label>
+            <input type="password" id="wifiPassword" placeholder="WiFi password">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-shield-alt"></i> Encryption Type</label>
+            <select id="wifiEncryption">
+              <option value="WPA">WPA/WPA2</option>
+              <option value="WEP">WEP</option>
+              <option value="nopass">No Encryption</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Contact Input Section (Hidden by default) -->
+        <div class="input-section" id="contactInputSection">
+          <div class="form-group">
+            <label><i class="fas fa-user"></i> Name</label>
+            <input type="text" id="contactName" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-phone"></i> Phone</label>
+            <input type="tel" id="contactPhone" placeholder="Phone number">
+          </div>
+          <div class="form-group">
+            <label><i class="fas fa-envelope"></i> Email</label>
+            <input type="email" id="contactEmail" placeholder="Email address">
+          </div>
+        </div>
+
+        <!-- QR Code Customization -->
+        <div class="customization-section">
+          <div class="section-header">
+            <h3><i class="fas fa-palette"></i> Customize QR Code</h3>
+            <button class="btn-reset" id="resetBtn">
+              <i class="fas fa-redo"></i> Reset
+            </button>
+          </div>
+
+          <div class="customization-grid">
+            <!-- Size Control -->
+            <div class="customization-item">
+              <label for="qrSize"><i class="fas fa-expand-alt"></i> Size</label>
+              <div class="slider-container">
+                <input type="range" id="qrSize" min="100" max="500" value="250">
+                <span class="slider-value" id="sizeValue">250px</span>
+              </div>
+            </div>
+
+            <!-- Color Controls -->
+            <div class="customization-row">
+              <div class="customization-item">
+                <label for="qrColor"><i class="fas fa-fill-drip"></i> QR Color</label>
+                <div class="color-picker">
+                  <input type="color" id="qrColor" value="#000000">
+                  <span class="color-value" id="colorValue">#000000</span>
+                </div>
+              </div>
+              <div class="customization-item">
+                <label for="bgColor"><i class="fas fa-square"></i> Background</label>
+                <div class="color-picker">
+                  <input type="color" id="bgColor" value="#ffffff">
+                  <span class="color-value" id="bgValue">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Logo Upload -->
+            <div class="customization-item">
+              <label><i class="fas fa-image"></i> Add Logo</label>
+              <div class="logo-upload">
+                <input type="file" id="logoUpload" accept="image/*" hidden>
+                <label for="logoUpload" class="btn-upload">
+                  <i class="fas fa-cloud-upload-alt"></i> Upload Logo
+                </label>
+                <button class="btn-remove" id="removeLogoBtn" disabled>
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+              <div class="logo-preview" id="logoPreview"></div>
+            </div>
+
+            <!-- Error Correction -->
+            <div class="customization-item">
+              <label for="errorCorrection"><i class="fas fa-shield-alt"></i> Error Correction</label>
+              <select id="errorCorrection">
+                <option value="L">Low (7%)</option>
+                <option value="M" selected>Medium (15%)</option>
+                <option value="Q">Quartile (25%)</option>
+                <option value="H">High (30%)</option>
+              </select>
+              <p class="help-text">Higher correction = more scannable but larger QR</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Button -->
+        <button class="btn-generate" id="generateBtn">
+          <i class="fas fa-magic"></i> Generate QR Code
+          <span class="btn-badge">Free</span>
+        </button>
+      </div>
+
+      <!-- Right Panel: QR Preview & Download -->
+      <div class="panel right-panel">
+        <div class="panel-header">
+          <h2><i class="fas fa-eye"></i> QR Code Preview</h2>
+          <p>Scan with your phone to test</p>
+        </div>
+
+        <!-- QR Code Display -->
+        <div class="qr-preview-container">
+          <div class="qr-frame" id="qrFrame">
+            <div class="qr-placeholder" id="qrPlaceholder">
+              <i class="fas fa-qrcode"></i>
+              <p>Your QR code will appear here</p>
+              <span>Enter text and click "Generate"</span>
+            </div>
+            <div id="qrBox" class="qr-box"></div>
+          </div>
+          
+          <!-- Logo Overlay -->
+          <div class="logo-overlay" id="logoOverlay"></div>
+          
+          <!-- Scan Animation -->
+          <div class="scan-animation" id="scanAnimation">
+            <div class="scan-line"></div>
+            <p class="scan-text">Scan me!</p>
+          </div>
+        </div>
+
+        <!-- QR Info -->
+        <div class="qr-info" id="qrInfo">
+          <div class="info-item">
+            <i class="fas fa-info-circle"></i>
+            <div>
+              <h4>Scan to Test</h4>
+              <p>Use your phone camera to scan this QR code</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-mobile-alt"></i>
+            <div>
+              <h4>Mobile Ready</h4>
+              <p>Optimized for all mobile devices</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Download Options -->
+        <div class="download-section">
+          <h3><i class="fas fa-download"></i> Download QR Code</h3>
+          <div class="format-selector">
+            <button class="format-btn active" data-format="png">
+              <i class="fas fa-file-image"></i> PNG
+            </button>
+            <button class="format-btn" data-format="svg">
+              <i class="fas fa-file-code"></i> SVG
+            </button>
+            <button class="format-btn" data-format="jpg">
+              <i class="fas fa-file-image"></i> JPG
+            </button>
+            <button class="format-btn" data-format="pdf">
+              <i class="fas fa-file-pdf"></i> PDF
+            </button>
+          </div>
+          
+          <div class="download-options">
+            <div class="option-group">
+              <label for="downloadSize">Size:</label>
+              <select id="downloadSize">
+                <option value="500">500x500px</option>
+                <option value="1000" selected>1000x1000px</option>
+                <option value="1500">1500x1500px</option>
+                <option value="2000">2000x2000px</option>
+              </select>
+            </div>
+            <div class="option-group">
+              <label for="downloadMargin">Margin:</label>
+              <select id="downloadMargin">
+                <option value="0">No margin</option>
+                <option value="4" selected>4px</option>
+                <option value="8">8px</option>
+                <option value="16">16px</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-download" id="downloadBtn" disabled>
+            <i class="fas fa-download"></i> Download QR Code
+            <span class="download-size" id="downloadSizeText">1000x1000px</span>
+          </button>
+          
+          <div class="share-options">
+            <p>Share directly:</p>
+            <div class="share-buttons">
+              <button class="share-btn">
+                <i class="fab fa-facebook-f"></i>
+              </button>
+              <button class="share-btn">
+                <i class="fab fa-twitter"></i>
+              </button>
+              <button class="share-btn">
+                <i class="fab fa-whatsapp"></i>
+              </button>
+              <button class="share-btn" id="copyLinkBtn">
+                <i class="fas fa-link"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Codes -->
+        <div class="recent-codes">
+          <h3><i class="fas fa-history"></i> Recent Codes</h3>
+          <div class="recent-list" id="recentList">
+            <div class="recent-empty">
+              <i class="fas fa-history"></i>
+              <p>No recent QR codes</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2>Why Choose Our QR Generator?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Instant Generation</h3>
+          <p>Create QR codes in real-time as you type</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Full Customization</h3>
+          <p>Custom colors, logos, and styling options</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>100% Private</h3>
+          <p>All processing happens in your browser</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-infinity"></i>
+          </div>
+          <h3>Unlimited Free</h3>
+          <p>No limits, no watermarks, completely free</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <i class="fas fa-qrcode"></i>
+        <h3>QR<span>Magic</span></h3>
+      </div>
+      <p>Free QR Code Generator • 2023 • Made with <i class="fas fa-heart"></i></p>
+      <div class="footer-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Contact</a>
+        <a href="#">API</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="qscript.js"></script>
+</body>
+</html>
